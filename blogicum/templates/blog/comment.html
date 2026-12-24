@@ -4,8 +4,10 @@
 {% block title %}
 {% if action == 'edit' %}
 Редактирование комментария
-{% else %}
+{% elif action == 'delete' %}
 Удаление комментария
+{% else %}
+Добавление комментария
 {% endif %}
 {% endblock %}
 
@@ -16,15 +18,14 @@
     <div class="card-header">
       {% if action == 'edit' %}
         Редактирование комментария
-      {% else %}
+      {% elif action == 'delete' %}
         Удаление комментария
+      {% else %}
+        Добавление комментария
       {% endif %}
     </div>
     <div class="card-body">
-      <form method="post"
-        {% if action == 'edit' %}
-        action="{% url 'blog:edit_comment' comment.post.id comment.id %}"
-        {% endif %}>
+      <form method="post">
         {% csrf_token %}
         {% if action != 'delete' %}
           {% bootstrap_form form %}

@@ -6,7 +6,7 @@
 Редактирование публикации
 {% elif action == 'delete' %}
 Удаление публикации
-{% else %}
+{% elif action == 'create' %}
 Добавление публикации
 {% endif %}
 {% endblock %}
@@ -19,7 +19,7 @@
         Редактирование публикации
       {% elif action == 'delete' %}
         Удаление публикации
-      {% else %}
+      {% elif action == 'create' %}
         Добавление публикации
       {% endif %}
     </div>
